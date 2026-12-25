@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Triatlo Prep — Fichas, Fases e Relatório Semanal</title>
+  <title>Triatlo Prep — 8 Semanas & Fichas</title>
   <style>
     :root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --border:#334155; }
-    body { font-family: system-ui, sans-serif; background:var(--bg); color:var(--text); max-width:960px; margin:20px auto; padding:0 14px; line-height:1.5; }
-    h1,h2,h3 { margin:0 0 10px; }
+    body { font-family: system-ui, sans-serif; background:var(--bg); color:var(--text); max-width:980px; margin:20px auto; padding:0 14px; line-height:1.5; }
+    h1,h2,h3 { margin:0 0 8px; }
     .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
-    button { background:var(--card); color:var(--text); border:1px solid var(--border); padding:8px 12px; border-radius:8px; cursor:pointer; }
+    button, .btn { background:var(--card); color:var(--text); border:1px solid var(--border); padding:8px 12px; border-radius:8px; cursor:pointer; font-size:.92rem; }
     button.active, button.primary { background:var(--accent); color:#0f172a; font-weight:700; border:none; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
     .ex { border-top:1px solid var(--border); padding-top:8px; margin-top:8px; }
     .muted { color:var(--muted); font-size:.9rem; }
+    .status { background:#172554; border:1px solid #1d4ed8; color:#dbeafe; padding:8px 12px; border-radius:8px; margin-bottom:14px; font-size:.9rem; }
     textarea, input[type="number"] { width:100%; box-sizing:border-box; background:#0f172a; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px; margin-top:6px; }
     a { color:var(--accent); }
     pre { white-space:pre-wrap; background:#0f172a; padding:12px; border-radius:8px; border:1px solid var(--border); font-size:.85rem; }
@@ -22,62 +23,163 @@
 </head>
 <body>
   <h1>Triatlo Olímpico — Periodização Detalhada</h1>
-  <p class="muted" id="metaInfo">Carregando...</p>
+  <p class="muted" id="metaInfo"></p>
+  <div class="status" id="statusBox">Inicializando...</div>
+
   <div class="tabs">
     <button class="active" onclick="showTab('semanas', this)">Semanas (1–8)</button>
-    <button onclick="showTab('fichas', this)">Musculação & Mobilidade (A–D)</button>
-    <button onclick="showTab('fases', this)">Macrociclo 9 Meses</button>
-    <button onclick="showTab('relatorio', this)">Relatório Semanal p/ Chat</button>
+    <button onclick="showTab('fichas', this)">Exercícios (A–D)</button>
+    <button onclick="showTab('fases', this)">9 Meses</button>
+    <button onclick="showTab('relatorio', this)">Relatório Semanal</button>
     <button class="primary" onclick="exportJson()">Exportar JSON</button>
-    <button onclick="resetCache()">Recarregar JSON do Repo</button>
+    <label class="btn">Importar JSON <input type="file" accept=".json" hidden onchange="importJson(event)"></label>
+    <button onclick="resetCache()">Resetar cache</button>
   </div>
+
   <div id="view"></div>
-  <script>
-    const STORAGE_KEY = "triatlo_detalhado_v2";
-    let data = null;
-    let currentTab = "semanas";
-    async function init() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        data = JSON.parse(saved);
-      } else {
-        const res = await fetch("./periodizacao_triatlo_8_semanas_detalhado.json");
-        data = await res.json();
+
+  <script id="plano-embutido" type="application/json">
+  {
+    "meta": {
+      "titulo": "Triatlo Olímpico (1,5 km / 40 km / 10 km) — Periodização 9 Meses",
+      "data_prova": "2027-09-11",
+      "escala": "24/72h (Ciclo A, B, C, D)",
+      "restricoes": "Pós-cirurgia de hérnia: zero carga axial pesada, foco em anti-extensão/anti-rotação e mobilidade de coluna/tornozelo."
+    },
+    "fases_9_meses": [
+      { "fase": 1, "nome": "Adaptação Anatômica & Reabilitação", "semanas": "1–8 (Jan–Fev/2027)", "volume_sem": "6h–7h", "foco": "Proteção lombar, mobilidade coluna/tornozelo, base aeróbica Z2, técnica." },
+      { "fase": 2, "nome": "Construção de Base", "semanas": "9–20 (Mar–Mai/2027)", "volume_sem": "7h–8h30", "foco": "Aumento de volume Z2, força estrutural, adaptação ao selim." },
+      { "fase": 3, "nome": "Específico & Transição", "semanas": "21–29 (Jun–Jul/2027)", "volume_sem": "8h–9h", "foco": "Ritmo de prova, bricks bike+corrida, simulações." },
+      { "fase": 4, "nome": "Polimento & Prova (Taper)", "semanas": "30–34 (Ago–11 Set/2027)", "volume_sem": "4h–6h", "foco": "Redução de volume, manutenção de intensidade, recuperação." }
+    ],
+    "fichas_musculacao": {
+      "A": {
+        "nome": "Inferiores Unilateral & Tornozelo",
+        "rpe": "6–7/10", "descanso": "60–90s", "cadencia": "3s descendo, 1s pausa, 1s subindo",
+        "exercicios": [
+          { "nome": "Agachamento Búlgaro", "grupamento": "Quadríceps, Glúteo Máximo/Médio", "series_reps": "3x10/perna", "por_que_hernia": "Baixa carga axial na coluna", "por_que_triatlo": "Corrige assimetrias na corrida e estabiliza quadril", "video_query": "https://www.youtube.com/results?search_query=agachamento+bulgaro+execucao+correta" },
+          { "nome": "Leg Press 45°", "grupamento": "Quadríceps, Glúteos", "series_reps": "3x12", "por_que_hernia": "Encosto total sem tirar quadril do banco", "por_que_triatlo": "Força de empurre no pedal da bike", "video_query": "https://www.youtube.com/results?search_query=leg+press+45+execucao+lombar" },
+          { "nome": "Elevação Pélvica (Hip Thrust)", "grupamento": "Glúteos, Posteriores", "series_reps": "3x12 (pausa 2s)", "por_que_hernia": "Extensão de quadril sem arquear lombar", "por_que_triatlo": "Motor da corrida e subida na spinning", "video_query": "https://www.youtube.com/results?search_query=elevacao+pelvica+hip+thrust+execucao" },
+          { "nome": "Mesa Flexora", "grupamento": "Isquiotibiais", "series_reps": "3x12", "por_que_hernia": "Tronco apoiado e coluna neutra", "por_que_triatlo": "Previne lesão na corrida e auxilia puxada do pedal", "video_query": "https://www.youtube.com/results?search_query=mesa+flexora+execucao+correta" },
+          { "nome": "Panturrilha no Degrau", "grupamento": "Gastrocnêmio, Sóleo", "series_reps": "4x15 (pausa 2s)", "por_que_hernia": "Amplitude gradual sem impacto axial", "por_que_triatlo": "Elasticidade na corrida e pernada na natação", "video_query": "https://www.youtube.com/results?search_query=panturrilha+no+degrau+amplitude+completa" }
+        ]
+      },
+      "B": {
+        "nome": "Superiores & Core Anti-Rotação",
+        "rpe": "6–7/10", "descanso": "60–90s", "cadencia": "3s descendo, 1s pausa, 1s subindo",
+        "exercicios": [
+          { "nome": "Puxada Alta na Polia (Frente)", "grupamento": "Grande Dorsal, Bíceps", "series_reps": "3x12", "por_que_hernia": "Descompressão leve e postura escapular", "por_que_triatlo": "Tração principal da braçada na natação", "video_query": "https://www.youtube.com/results?search_query=puxada+alta+polia+frente+execucao" },
+          { "nome": "Remada Baixa com Apoio no Peito", "grupamento": "Romboides, Trapézio, Dorsal", "series_reps": "3x12", "por_que_hernia": "Zero cisalhamento lombar", "por_que_triatlo": "Postura na bike e resistência na corrida", "video_query": "https://www.youtube.com/results?search_query=remada+articulada+apoio+no+peito" },
+          { "nome": "Supino Reto com Halteres", "grupamento": "Peitoral, Deltóide Anterior, Tríceps", "series_reps": "3x10", "por_que_hernia": "Amplitude livre sem forçar lombar", "por_que_triatlo": "Entrada de mão na água e apoio no guidão", "video_query": "https://www.youtube.com/results?search_query=supino+reto+com+halteres+execucao" },
+          { "nome": "Elevação Lateral Sentado", "grupamento": "Deltóide Lateral", "series_reps": "3x12", "por_que_hernia": "Sem balanço de tronco", "por_que_triatlo": "Prevenção de ombro na natação", "video_query": "https://www.youtube.com/results?search_query=elevacao+lateral+sentado+execucao" },
+          { "nome": "Prancha Lateral (Side Plank)", "grupamento": "Oblíquos, Quadrado Lombar", "series_reps": "3x30s/lado", "por_que_hernia": "Anti-flexão lateral sem dobrar vértebras", "por_que_triatlo": "Evita oscilação de quadril na natação e corrida", "video_query": "https://www.youtube.com/results?search_query=prancha+lateral+execucao+correta" }
+        ]
+      },
+      "C": {
+        "nome": "Core McGill Big 3 & Pilates",
+        "rpe": "5–6/10", "descanso": "45–60s", "cadencia": "Isometria e controle respiratório",
+        "exercicios": [
+          { "nome": "Bird-Dog (Perdigueiro)", "grupamento": "Multífidos, Glúteos, Core Profundo", "series_reps": "3x10/lado (3s)", "por_que_hernia": "Estabilização segmentar da coluna", "por_que_triatlo": "Transferência de força perna-braço na natação", "video_query": "https://www.youtube.com/results?search_query=bird+dog+perdigueiro+mcgill" },
+          { "nome": "Dead Bug (Inseto Morto)", "grupamento": "Transverso do Abdômen", "series_reps": "3x10/lado", "por_que_hernia": "Anti-extensão com lombar colada", "por_que_triatlo": "Dissociação braço/perna na corrida", "video_query": "https://www.youtube.com/results?search_query=dead+bug+inseto+morto+execucao" },
+          { "nome": "Prancha Frontal", "grupamento": "Core Anterior, Ombros", "series_reps": "3x35–45s", "por_que_hernia": "Resistência isométrica sem flexão", "por_que_triatlo": "Alinhamento hidrodinâmico na água", "video_query": "https://www.youtube.com/results?search_query=prancha+frontal+execucao+correta+mcgill" }
+        ]
+      },
+      "D": {
+        "nome": "Mobilidade & Alongamento (Serviço 24h)",
+        "rpe": "2–4/10", "descanso": "Contínuo (15 min)", "cadencia": "Lento e sem dor",
+        "exercicios": [
+          { "nome": "Knee-to-Wall", "grupamento": "Tornozelo (Dorsiflexão)", "series_reps": "3x12/lado", "por_que_hernia": "Reduz compensação lombar", "por_que_triatlo": "Passada eficiente e pernada", "video_query": "https://www.youtube.com/results?search_query=mobilidade+tornozelo+parede+knee+to+wall" },
+          { "nome": "Gato-Vaca (Cat-Cow)", "grupamento": "Coluna Torácica/Lombar", "series_reps": "3x10", "por_que_hernia": "Mobilidade suave pós-plantão", "por_que_triatlo": "Conforto postural na bike", "video_query": "https://www.youtube.com/results?search_query=exercicio+gato+vaca+mobilidade+coluna" },
+          { "nome": "Alongamento Flexor do Quadril", "grupamento": "Iliopsoas", "series_reps": "3x30s/lado", "por_que_hernia": "Alivia tração anterior na lombar", "por_que_triatlo": "Extensão de quadril pós-bike", "video_query": "https://www.youtube.com/results?search_query=alongamento+flexor+do+quadril+ajoelhado" },
+          { "nome": "Posterior com Faixa Deitado", "grupamento": "Isquiotibiais", "series_reps": "3x30s/perna", "por_que_hernia": "Coluna neutra apoiada", "por_que_triatlo": "Reduz tensão na corrida", "video_query": "https://www.youtube.com/results?search_query=alongamento+posterior+coxa+deitado+faixa" }
+        ]
       }
-      document.getElementById("metaInfo").textContent =
-        `${data.meta.titulo} | Prova: ${data.meta.data_prova} | Escala: ${data.meta.escala}`;
+    },
+    "semanas": [
+      { "semana": 1, "mes": "Jan/2027", "fase": "Adaptação", "fichas": ["A","B","C","D"], "natacao": "4x até 50m (800–1000m): 200m aquec + 6x50m pullbuoy Z2 + 4x50m perna prancha + 100m soltura", "bike": "2x 40m (85–90 rpm): 10m Z1 + 20m Z2 + 10m Z1 (guidão alto, sentado)", "corrida": "3x 25–30m (Z2): 5m caminhada + 4–5x (3m trote / 2m caminhada)", "concluido": false, "dor_lombar_0_10": null, "rpe_medio": null, "observacoes_usuario": "" },
+      { "semana": 2, "mes": "Jan/2027", "fase": "Adaptação", "fichas": ["A","B","C","D"], "natacao": "4x até 50m (1000m): 200m aquec + 4x100m pullbuoy + 4x50m educativo axila + 200m soltura", "bike": "2x 45m (85–92 rpm): 10m Z1 + 25m Z2 + 10m Z1", "corrida": "3x 30m (Z2): 5m caminhada + 4–5x (4m trote / 1m30 caminhada)", "concluido": false, "dor_lombar_0_10": null, "rpe_medio": null, "observacoes_usuario": "" },
+      { "semana": 3, "mes": "Jan/2027", "fase": "Adaptação", "fichas": ["A","B","C","D"], "natacao": "4x até 50m (1100m): 200m aquec + 6x100m Z2 + 4x50m Z3 + 100m soltura", "bike": "2x 45–50m (85–90/75–80 rpm): 10m Z1 + 3x (8m Z2 / 2m carga leve) + 10m Z1", "corrida": "3x 32m (Z2): 5m caminhada + 4–5x (5m trote / 1m caminhada)", "concluido": false, "dor_lombar_0_10": null, "rpe_medio": null, "observacoes_usuario": "" },
+      { "semana": 4, "mes": "Jan/2027", "fase": "Regenerativa", "fichas": ["D","C","D","D"], "natacao": "4x até 50m (900m): respiração bilateral a cada 3 braçadas + 100m Z1/Z2", "bike": "2x 35m (90–95 rpm): giro leve contínuo Z1/Z2", "corrida": "3x 25m (Z1–Z2): 4m trote / 2m caminhada leve", "concluido": false, "dor_lombar_0_10": null, "rpe_medio": null, "observacoes_usuario": "" },
+      { "semana": 5, "mes": "Fev/2027", "fase": "Base", "fichas": ["A","B","C","D"], "natacao": "4x até 50m (1200m): 200m aquec + 3x200m Z2 + 6x50m pullbuoy bilateral + 100m soltura", "bike": "2x 50m (85–90 rpm): 10m Z1 + 30m Z2 + 10m Z1", "corrida": "3x 30–35m (Z2): 5m caminhada + 3x (7m trote / 1m caminhada)", "concluido": false, "dor_lombar_0_10": null, "rpe_medio": null, "observacoes_usuario": "" },
+      { "semana": 6, "mes": "Fev/2027", "fase": "Base", "fichas": ["A","B","C","D"], "natacao": "4x até 50m (1300m): 200m aquec + 2x300m Z2 + 4x100m Z3 + 100m soltura", "bike": "2x 55m (85–90/75–80 rpm): 10m Z1 + 4x (8m Z2 / 2m Z3) + 5m Z1", "corrida": "3x 32m (Z2): 5m caminhada + 2x (10m trote / 1m30 caminhada)", "concluido": false, "dor_lombar_0_10": null, "rpe_medio": null, "observacoes_usuario": "" },
+      { "semana": 7, "mes": "Fev/2027", "fase": "Base", "fichas": ["A","B","C","D"], "natacao": "4x até 50m (1400m): 200m aquec + 1x400m Z2 + 4x150m Z2/Z3 + 4x50m rápido + 100m soltura", "bike": "2x 60m (85–95 rpm): 10m Z1 + 40m Z2 + 10m Z1 (meta 1h sem dor)", "corrida": "3x 30m (Z2 contínuo): 5m trote Z1 + 20m Z2 + 5m caminhada", "concluido": false, "dor_lombar_0_10": null, "rpe_medio": null, "observacoes_usuario": "" },
+      { "semana": 8, "mes": "Fev/2027", "fase": "Consolidação", "fichas": ["A","B","C","D"], "natacao": "4x até 50m (1000–1200m): teste 500m contínuos Z2 + soltura", "bike": "2x 45m (90 rpm): giro moderado Z2 com postura relaxada", "corrida": "3x 30m (165–170 spm): 30m contínuos Z2", "concluido": false, "dor_lombar_0_10": null, "rpe_medio": null, "observacoes_usuario": "" }
+    ]
+  }
+  </script>
+
+  <script>
+    const KEY = "triatlo_self_contained_v1";
+    let data = null;
+    let tab = "semanas";
+
+    function loadEmbedded() {
+      return JSON.parse(document.getElementById("plano-embutido").textContent);
+    }
+
+    async function init() {
+      const saved = localStorage.getItem(KEY);
+      if (saved) {
+        try {
+          data = JSON.parse(saved);
+          setStatus("Carregado do navegador (localStorage). Dados completos ativos.");
+        } catch {
+          data = loadEmbedded();
+          setStatus("Cache corrompido recuperado com plano embutido.");
+        }
+      } else {
+        data = loadEmbedded();
+        try {
+          const res = await fetch("./periodizacao_triatlo_8_semanas_detalhado.json", { cache: "no-store" });
+          if (res.ok) {
+            const ext = await res.json();
+            if (ext && ext.fichas_musculacao && ext.semanas) {
+              data = ext;
+              setStatus("Carregado do JSON externo do repositório.");
+            }
+          } else {
+            setStatus("JSON externo não encontrado; usando plano embutido completo (sem perda).");
+          }
+        } catch {
+          setStatus("Modo offline/embutido ativo (exercícios A–D disponíveis).");
+        }
+      }
+      document.getElementById("metaInfo").textContent = `${data.meta.titulo} | Prova: ${data.meta.data_prova} | ${data.meta.escala}`;
       render();
     }
-    function showTab(tab, el) {
-      currentTab = tab;
+
+    function setStatus(msg) { document.getElementById("statusBox").textContent = msg; }
+    function persist() { localStorage.setItem(KEY, JSON.stringify(data)); }
+    function showTab(next, el) {
+      tab = next;
       document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
       if (el) el.classList.add("active");
       render();
     }
-    function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
-    function resetCache() { localStorage.removeItem(STORAGE_KEY); location.reload(); }
+
     function render() {
       const view = document.getElementById("view");
-      if (currentTab === "semanas") {
+      if (tab === "semanas") {
         view.innerHTML = data.semanas.map((s, i) => `
           <div class="card">
             <label><input type="checkbox" ${s.concluido ? "checked" : ""} onchange="toggleSem(${i})">
               <strong>Semana ${s.semana} (${s.mes}) — ${s.fase}</strong></label>
-            <p><strong>Natação:</strong> ${s.natacao.sessoes}x (até ${s.natacao.max_min}m, ${s.natacao.volume}) — ${s.natacao.treino} <em>[${s.natacao.intensidade}]</em></p>
-            <p><strong>Bike Spinning:</strong> ${s.bike.sessoes}x de ${s.bike.min}m — ${s.bike.treino} <em>[${s.bike.cadencia}]</em></p>
-            <p><strong>Corrida:</strong> ${s.corrida.sessoes}x de ${s.corrida.min}m — ${s.corrida.treino} <em>[${s.corrida.pace}]</em></p>
+            <p><strong>Fichas:</strong> ${(s.fichas || ["A","B","C","D"]).map(f => `<button onclick="irFicha('${f}')">Ver Dia ${f}</button>`).join(" ")}</p>
+            <p><strong>Natação:</strong> ${s.natacao}</p>
+            <p><strong>Bike:</strong> ${s.bike}</p>
+            <p><strong>Corrida:</strong> ${s.corrida}</p>
             <div class="grid">
               <div><label class="muted">Dor lombar (0–10)</label><input type="number" min="0" max="10" value="${s.dor_lombar_0_10 ?? ""}" oninput="setNum(${i},'dor_lombar_0_10',this.value)"></div>
               <div><label class="muted">RPE médio (1–10)</label><input type="number" min="1" max="10" value="${s.rpe_medio ?? ""}" oninput="setNum(${i},'rpe_medio',this.value)"></div>
             </div>
-            <textarea placeholder="Observações da semana (tornozelo, coluna, fadiga...)" oninput="setObs(${i},this.value)">${s.observacoes_usuario || ""}</textarea>
+            <textarea placeholder="Observações (tornozelo, coluna, fadiga...)" oninput="setObs(${i},this.value)">${s.observacoes_usuario || ""}</textarea>
           </div>
         `).join("");
-      } else if (currentTab === "fichas") {
+      } else if (tab === "fichas") {
         view.innerHTML = Object.entries(data.fichas_musculacao).map(([k, f]) => `
-          <div class="card">
+          <div class="card" id="ficha-${k}">
             <h3>Dia ${k} — ${f.nome}</h3>
-            <p class="muted">Intensidade: ${f.rpe} | Descanso: ${f.descanso} | Cadência: ${f.cadencia}</p>
+            <p class="muted">RPE: ${f.rpe} | Descanso: ${f.descanso} | Cadência: ${f.cadencia}</p>
             ${f.exercicios.map(e => `
               <div class="ex">
                 <strong>${e.nome}</strong> — <span class="muted">${e.grupamento}</span> (${e.series_reps})<br/>
@@ -87,7 +189,7 @@
             `).join("")}
           </div>
         `).join("");
-      } else if (currentTab === "fases") {
+      } else if (tab === "fases") {
         view.innerHTML = data.fases_9_meses.map(f => `
           <div class="card">
             <h3>Fase ${f.fase}: ${f.nome}</h3>
@@ -95,18 +197,24 @@
             <p>${f.foco}</p>
           </div>
         `).join("");
-      } else if (currentTab === "relatorio") {
+      } else if (tab === "relatorio") {
         const s = data.semanas.find(x => !x.concluido) || data.semanas[data.semanas.length - 1];
         const texto = [
           `RELATÓRIO SEMANAL — Semana ${s.semana} (${s.mes})`,
           `Concluída: ${s.concluido ? "Sim" : "Não"}`,
-          `Dor lombar (0-10): ${s.dor_lombar_0_10 ?? "não informado"}`,
+          `Dor lombar (0–10): ${s.dor_lombar_0_10 ?? "não informado"}`,
           `RPE médio: ${s.rpe_medio ?? "não informado"}`,
           `Observações: ${s.observacoes_usuario || "sem observações"}`
         ].join("\n");
-        view.innerHTML = `<div class="card"><h3>Copie e cole no chat</h3><pre>${texto}</pre></div>`;
+        view.innerHTML = `<div class="card"><h3>Copie e cole aqui no chat</h3><pre>${texto}</pre></div>`;
       }
     }
+
+    window.irFicha = (k) => {
+      const btn = Array.from(document.querySelectorAll(".tabs button")).find(b => b.textContent.includes("Exercícios"));
+      showTab("fichas", btn);
+      setTimeout(() => document.getElementById(`ficha-${k}`)?.scrollIntoView({ behavior: "smooth" }), 50);
+    };
     window.toggleSem = i => { data.semanas[i].concluido = !data.semanas[i].concluido; persist(); };
     window.setNum = (i, k, v) => { data.semanas[i][k] = v === "" ? null : Number(v); persist(); };
     window.setObs = (i, v) => { data.semanas[i].observacoes_usuario = v; persist(); };
@@ -117,6 +225,26 @@
       a.download = "periodizacao_triatlo_8_semanas_atualizado.json";
       a.click();
     };
+    window.importJson = (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.fichas_musculacao || !parsed.semanas) throw new Error("Estrutura inválida");
+          data = parsed;
+          persist();
+          setStatus(`JSON importado: ${file.name}`);
+          render();
+        } catch (err) {
+          setStatus(`Falha ao importar JSON: ${err.message}`);
+        }
+      };
+      reader.readAsText(file);
+    };
+    window.resetCache = () => { localStorage.removeItem(KEY); location.reload(); };
+
     init();
   </script>
 </body>
