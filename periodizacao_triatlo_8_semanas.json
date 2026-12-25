@@ -1,0 +1,382 @@
+{
+  "meta": {
+    "titulo": "Periodização Triatlo Olímpico - Fase 1 (Adaptação Anatômica e Base)",
+    "objetivo": "1,5 km natação / 40 km bike / 10 km corrida",
+    "data_prova": "2027-09-11",
+    "periodo_plano": "Janeiro e Fevereiro de 2027 (Semanas 1 a 8)",
+    "escala_servico": "24/72h (Ciclo de 4 dias: A, B, C, D)",
+    "restricoes_e_foco": "Pós-cirurgia de hérnia de disco: zero carga axial pesada, foco em estabilidade lombar (anti-extensão/anti-rotação), mobilidade de coluna e tornozelos."
+  },
+  "rotina_musculacao_e_mobilidade": {
+    "Dia A": {
+      "titulo": "Inferiores Unilateral & Estabilidade de Tornozelo",
+      "intensidade": "RPE 6-7/10 | Descanso 60-90s | Cadência 3s descendo, 1s pausa, 1s subindo",
+      "exercicios": [
+        {
+          "nome": "Agachamento Búlgaro",
+          "grupamento": "Quadríceps, Glúteo Máximo e Médio",
+          "motivo_pos_hernia": "Usa pouca carga externa, evitando compressão axial na coluna vertebral.",
+          "aplicacao_triatlo": "Corrige assimetrias entre pernas na corrida e estabiliza o quadril ao pisar no chão.",
+          "series_reps": "3x10 cada perna",
+          "video_url": "https://www.youtube.com/results?search_query=agachamento+bulgaro+execucao+correta"
+        },
+        {
+          "nome": "Leg Press 45°",
+          "grupamento": "Quadríceps e Glúteos",
+          "motivo_pos_hernia": "Oferece apoio total para as costas (não deixe o quadril descolar do banco!).",
+          "aplicacao_triatlo": "Desenvolve força propulsiva para a fase de empurrar o pedal na bike.",
+          "series_reps": "3x12",
+          "video_url": "https://www.youtube.com/results?search_query=leg+press+45+execucao+lombar"
+        },
+        {
+          "nome": "Elevação Pélvica / Hip Thrust",
+          "grupamento": "Glúteos e Posteriores de Coxa",
+          "motivo_pos_hernia": "Tira a sobrecarga da lombar e ensina o quadril a estender sem arquear a coluna.",
+          "aplicacao_triatlo": "Principal motor da corrida (extensão de quadril) e da fase de força na spinning.",
+          "series_reps": "3x12 (segurar 2s no topo)",
+          "video_url": "https://www.youtube.com/results?search_query=elevacao+pelvica+hip+thrust+execucao"
+        },
+        {
+          "nome": "Mesa Flexora",
+          "grupamento": "Isquiotibiais (Posterior de coxa)",
+          "motivo_pos_hernia": "Trabalha o posterior com o tronco apoiado e coluna neutra.",
+          "aplicacao_triatlo": "Evita lesões musculares na corrida e ajuda na puxada do pedal (fase ascendente).",
+          "series_reps": "3x12",
+          "video_url": "https://www.youtube.com/results?search_query=mesa+flexora+execucao+correta"
+        },
+        {
+          "nome": "Panturrilha no Degrau",
+          "grupamento": "Gastrocnêmio e Sóleo",
+          "motivo_pos_hernia": "Aumenta gradualmente a amplitude e flexibilidade do tornozelo.",
+          "aplicacao_triatlo": "Funciona como mola na corrida e melhora o movimento do pé na natação.",
+          "series_reps": "4x15 (pausa de 2s embaixo)",
+          "video_url": "https://www.youtube.com/results?search_query=panturrilha+no+degrau+amplitude+completa"
+        }
+      ]
+    },
+    "Dia B": {
+      "titulo": "Superiores (Tração/Empurrar) & Core Anti-Rotação",
+      "intensidade": "RPE 6-7/10 | Descanso 60-90s | Cadência controlada",
+      "exercicios": [
+        {
+          "nome": "Puxada Alta na Polia (Frente)",
+          "grupamento": "Grande Dorsal e Bíceps",
+          "motivo_pos_hernia": "Descomprime levemente a coluna e fortalece a postura escapular.",
+          "aplicacao_triatlo": "É o músculo principal da braçada na natação (fase de puxada e empurre).",
+          "series_reps": "3x12",
+          "video_url": "https://www.youtube.com/results?search_query=puxada+alta+polia+frente+execucao"
+        },
+        {
+          "nome": "Remada Baixa com Apoio no Peito",
+          "grupamento": "Romboides, Trapézio e Dorsal",
+          "motivo_pos_hernia": "O apoio no peito zera o cisalhamento lombar (muito mais seguro que remada curvada).",
+          "aplicacao_triatlo": "Mantém os ombros para trás na bike e evita dor no pescoço/costas na corrida.",
+          "series_reps": "3x12",
+          "video_url": "https://www.youtube.com/results?search_query=remada+articulada+apoio+no+peito"
+        },
+        {
+          "nome": "Supino Reto com Halteres",
+          "grupamento": "Peitoral, Ombro Anterior e Tríceps",
+          "motivo_pos_hernia": "Permite amplitude natural dos ombros sem forçar a lombar (pés firmes).",
+          "aplicacao_triatlo": "Estabiliza a entrada da mão na água na natação e sustenta o peso do tronco no guidão.",
+          "series_reps": "3x10",
+          "video_url": "https://www.youtube.com/results?search_query=supino+reto+com+halteres+execucao"
+        },
+        {
+          "nome": "Elevação Lateral Sentado",
+          "grupamento": "Deltoide Lateral",
+          "motivo_pos_hernia": "Sentado elimina qualquer impulso ou balanço da coluna lombar.",
+          "aplicacao_triatlo": "Previne tendinite de ombro na natação (manguito e sustentação da braçada).",
+          "series_reps": "3x12",
+          "video_url": "https://www.youtube.com/results?search_query=elevacao+lateral+sentado+execucao"
+        },
+        {
+          "nome": "Prancha Lateral / Side Plank",
+          "grupamento": "Oblíquos e Quadrado Lombar",
+          "motivo_pos_hernia": "Estabilidade lateral da coluna (anti-flexão lateral) sem dobrar as vértebras.",
+          "aplicacao_triatlo": "Impede o quadril de sambar na natação e na corrida.",
+          "series_reps": "3x30s cada lado",
+          "video_url": "https://www.youtube.com/results?search_query=prancha+lateral+execucao+correta"
+        }
+      ]
+    },
+    "Dia C": {
+      "titulo": "Core McGill Big 3 & Pilates em Casa",
+      "intensidade": "RPE 5-6/10 | Foco total em controle e respiração",
+      "exercicios": [
+        {
+          "nome": "Bird-Dog / Perdigueiro",
+          "grupamento": "Multífidos, Glúteos e Core Profundo",
+          "motivo_pos_hernia": "Reativa os pequenos músculos que seguram cada vértebra no lugar.",
+          "aplicacao_triatlo": "Transfere força das pernas para os braços sem desperdiçar energia na natação.",
+          "series_reps": "3x10 cada lado (segurar 3s)",
+          "video_url": "https://www.youtube.com/results?search_query=bird+dog+perdigueiro+mcgill"
+        },
+        {
+          "nome": "Dead Bug / Inseto Morto",
+          "grupamento": "Transverso do Abdômen e Reto",
+          "motivo_pos_hernia": "Ensina o abdômen a travar a lombar no chão enquanto braços e pernas se movem.",
+          "aplicacao_triatlo": "Simula a dissociação de braços e pernas da corrida e natação.",
+          "series_reps": "3x10 cada lado (lento)",
+          "video_url": "https://www.youtube.com/results?search_query=dead+bug+inseto+morto+execucao"
+        },
+        {
+          "nome": "Prancha Frontal / Plank",
+          "grupamento": "Core Anterior e Ombros",
+          "motivo_pos_hernia": "Resistência isométrica de tronco (anti-extensão).",
+          "aplicacao_triatlo": "Mantém o corpo alinhado na superfície da água (hidrodinâmica na natação).",
+          "series_reps": "3x35-45s",
+          "video_url": "https://www.youtube.com/results?search_query=prancha+frontal+execucao+correta+mcgill"
+        }
+      ]
+    },
+    "Dia D": {
+      "titulo": "Mobilidade Ativa & Alongamento (Serviço 24h)",
+      "intensidade": "Leve / Regenerativa (15 min)",
+      "exercicios": [
+        {
+          "nome": "Knee-to-Wall / Dorsiflexão",
+          "grupamento": "Tornozelo (Tíbia e Sóleo)",
+          "motivo_pos_hernia": "Destrava o tornozelo para melhorar a mecânica da passada.",
+          "aplicacao_triatlo": "Essencial para corrida e pernada na natação.",
+          "series_reps": "3x12 cada lado",
+          "video_url": "https://www.youtube.com/results?search_query=mobilidade+tornozelo+parede+knee+to+wall"
+        },
+        {
+          "nome": "Gato-Vaca / Cat-Cow",
+          "grupamento": "Coluna Torácica e Lombar",
+          "motivo_pos_hernia": "Lubrifica os discos intervertebrais com movimento suave e sem carga.",
+          "aplicacao_triatlo": "Alivia rigidez na coluna pós-plantão e pós-bike.",
+          "series_reps": "3x10 repetições lentas",
+          "video_url": "https://www.youtube.com/results?search_query=exercicio+gato+vaca+mobilidade+coluna"
+        },
+        {
+          "nome": "Alongamento Flexor do Quadril",
+          "grupamento": "Iliopsoas e Quadril",
+          "motivo_pos_hernia": "Solta a musculatura encurtada por ficar sentado, aliviando tração na lombar.",
+          "aplicacao_triatlo": "Melhora a extensão de quadril na corrida após a bike.",
+          "series_reps": "3x30s cada lado",
+          "video_url": "https://www.youtube.com/results?search_query=alongamento+flexor+do+quadril+ajoelhado"
+        },
+        {
+          "nome": "Posterior com Faixa Deitado",
+          "grupamento": "Isquiotibiais",
+          "motivo_pos_hernia": "Alonga mantendo a lombar 100% apoiada e neutra no chão.",
+          "aplicacao_triatlo": "Reduz tensão nos posteriores na corrida e bike.",
+          "series_reps": "3x30s cada perna",
+          "video_url": "https://www.youtube.com/results?search_query=alongamento+posterior+coxa+deitado+faixa"
+        }
+      ]
+    }
+  },
+  "semanas": [
+    {
+      "semana": 1,
+      "mes": "Janeiro/2027",
+      "fase": "Adaptação Técnica & Soltura",
+      "natacao": {
+        "frequencia": "4x/sem (máx. 50 min)",
+        "volume": "800m–1.000m/sessão",
+        "treino": "Aquec: 200m livre leve. Principal: 6x50m (pullbuoy, Z2) + 4x50m perna c/ prancha. Soltura: 100m costas/peito.",
+        "intensidade": "Z2 (RPE 4-5/10)"
+      },
+      "bike_spinning": {
+        "frequencia": "2x/sem",
+        "duracao": "40 min",
+        "treino": "10 min Z1 + 20 min Z2 + 10 min Z1.",
+        "cadencia": "85–90 rpm",
+        "observacoes": "Guidão alto, sentado o tempo todo."
+      },
+      "corrida": {
+        "frequencia": "3x/sem",
+        "duracao": "25–30 min",
+        "treino": "Aquec: 5 min caminhada. Principal: 4-5x (3 min trote Z2 / 2 min caminhada).",
+        "pace_intensidade": "Z2 confortável (sem olhar relógio)"
+      },
+      "concluido": false,
+      "observacoes_usuario": ""
+    },
+    {
+      "semana": 2,
+      "mes": "Janeiro/2027",
+      "fase": "Adaptação Técnica & Soltura",
+      "natacao": {
+        "frequencia": "4x/sem (máx. 50 min)",
+        "volume": "1.000m/sessão",
+        "treino": "Aquec: 200m leve. Principal: 4x100m livre (pullbuoy, desc. 20s) + 4x50m educativo (toque na axila). Soltura: 200m leve.",
+        "intensidade": "Z2"
+      },
+      "bike_spinning": {
+        "frequencia": "2x/sem",
+        "duracao": "45 min",
+        "treino": "10 min Z1 + 25 min Z2 + 10 min Z1.",
+        "cadencia": "85–92 rpm",
+        "observacoes": "Manter postura neutra na coluna."
+      },
+      "corrida": {
+        "frequencia": "3x/sem",
+        "duracao": "30 min",
+        "treino": "Aquec: 5 min caminhada. Principal: 4-5x (4 min trote Z2 / 1m30 caminhada).",
+        "pace_intensidade": "Z2"
+      },
+      "concluido": false,
+      "observacoes_usuario": ""
+    },
+    {
+      "semana": 3,
+      "mes": "Janeiro/2027",
+      "fase": "Adaptação Técnica & Soltura",
+      "natacao": {
+        "frequencia": "4x/sem (máx. 50 min)",
+        "volume": "1.100m/sessão",
+        "treino": "Aquec: 200m. Principal: 6x100m livre (Z2, desc. 15s) + 4x50m (Z3 moderado, desc. 20s). Soltura: 100m leve.",
+        "intensidade": "Z2 / Z3"
+      },
+      "bike_spinning": {
+        "frequencia": "2x/sem",
+        "duracao": "45–50 min",
+        "treino": "10 min Z1 + 3x (8 min Z2 / 2 min carga leve sentado) + 10 min Z1.",
+        "cadencia": "85–90 rpm (Z2) / 75–80 rpm (carga leve)",
+        "observacoes": "Sem levantar em pé."
+      },
+      "corrida": {
+        "frequencia": "3x/sem",
+        "duracao": "32 min",
+        "treino": "Aquec: 5 min caminhada. Principal: 4-5x (5 min trote Z2 / 1 min caminhada).",
+        "pace_intensidade": "Z2"
+      },
+      "concluido": false,
+      "observacoes_usuario": ""
+    },
+    {
+      "semana": 4,
+      "mes": "Janeiro/2027",
+      "fase": "Regenerativa",
+      "natacao": {
+        "frequencia": "4x/sem (máx. 50 min)",
+        "volume": "900m/sessão",
+        "treino": "Foco total em deslize e respiração bilateral (a cada 3 braçadas). Séries leves de 100m em Z1/Z2.",
+        "intensidade": "Z1 / Z2"
+      },
+      "bike_spinning": {
+        "frequencia": "2x/sem",
+        "duracao": "35 min",
+        "treino": "Giro leve contínuo em Z1/Z2 para soltar as pernas.",
+        "cadencia": "90–95 rpm",
+        "observacoes": "Recuperação ativa."
+      },
+      "corrida": {
+        "frequencia": "3x/sem",
+        "duracao": "25 min",
+        "treino": "4 min trote / 2 min caminhada (ritmo bem leve para absorver a carga do mês).",
+        "pace_intensidade": "Z1 / Z2"
+      },
+      "concluido": false,
+      "observacoes_usuario": ""
+    },
+    {
+      "semana": 5,
+      "mes": "Fevereiro/2027",
+      "fase": "Progressão Contínua & Base Aeróbica",
+      "natacao": {
+        "frequencia": "4x/sem (máx. 50 min)",
+        "volume": "1.200m/sessão",
+        "treino": "Aquec: 200m. Principal: 3x200m livre (Z2, desc. 25s) + 6x50m (pullbuoy + respiração bilateral). Soltura: 100m.",
+        "intensidade": "Z2"
+      },
+      "bike_spinning": {
+        "frequencia": "2x/sem",
+        "duracao": "50 min",
+        "treino": "10 min Z1 + 30 min Z2 + 10 min Z1.",
+        "cadencia": "85–90 rpm",
+        "observacoes": "Foco em estabilidade pélvica no selim."
+      },
+      "corrida": {
+        "frequencia": "3x/sem",
+        "duracao": "30–35 min",
+        "treino": "Aquec: 5 min caminhada. Principal: 3x (7 min trote Z2 / 1 min caminhada).",
+        "pace_intensidade": "Z2"
+      },
+      "concluido": false,
+      "observacoes_usuario": ""
+    },
+    {
+      "semana": 6,
+      "mes": "Fevereiro/2027",
+      "fase": "Progressão Contínua & Base Aeróbica",
+      "natacao": {
+        "frequencia": "4x/sem (máx. 50 min)",
+        "volume": "1.300m/sessão",
+        "treino": "Aquec: 200m. Principal: 2x300m (Z2, desc. 30s) + 4x100m (Z3 moderado, desc. 20s). Soltura: 100m.",
+        "intensidade": "Z2 / Z3"
+      },
+      "bike_spinning": {
+        "frequencia": "2x/sem",
+        "duracao": "55 min",
+        "treino": "10 min Z1 + 4x (8 min Z2 / 2 min Z3 sentado) + 5 min Z1.",
+        "cadencia": "85–90 rpm (Z2) / 75–80 rpm (Z3)",
+        "observacoes": "Monitorar desconforto lombar."
+      },
+      "corrida": {
+        "frequencia": "3x/sem",
+        "duracao": "32 min",
+        "treino": "Aquec: 5 min caminhada. Principal: 2x (10 min trote Z2 / 1m30 caminhada).",
+        "pace_intensidade": "Z2"
+      },
+      "concluido": false,
+      "observacoes_usuario": ""
+    },
+    {
+      "semana": 7,
+      "mes": "Fevereiro/2027",
+      "fase": "Progressão Contínua & Base Aeróbica",
+      "natacao": {
+        "frequencia": "4x/sem (máx. 50 min)",
+        "volume": "1.400m/sessão",
+        "treino": "Aquec: 200m. Principal: 1x400m contínuo (Z2) + 4x150m (Z2/Z3, desc. 20s) + 4x50m rápido. Soltura: 100m.",
+        "intensidade": "Z2 / Z3"
+      },
+      "bike_spinning": {
+        "frequencia": "2x/sem",
+        "duracao": "60 min",
+        "treino": "10 min Z1 + 40 min Z2 + 10 min Z1.",
+        "cadencia": "85–95 rpm",
+        "observacoes": "Meta: 1 hora sentado sem dor lombar."
+      },
+      "corrida": {
+        "frequencia": "3x/sem",
+        "duracao": "30 min CONTÍNUOS",
+        "treino": "5 min trote Z1 + 20 min contínuos (Z2) + 5 min caminhada.",
+        "pace_intensidade": "Z2"
+      },
+      "concluido": false,
+      "observacoes_usuario": ""
+    },
+    {
+      "semana": 8,
+      "mes": "Fevereiro/2027",
+      "fase": "Teste Leve / Consolidação",
+      "natacao": {
+        "frequencia": "4x/sem (máx. 50 min)",
+        "volume": "1.000m–1.200m/sessão",
+        "treino": "1 treino da semana: nadar 500m contínuos em Z2 (sem pressa) para medir seu pace base.",
+        "intensidade": "Z2"
+      },
+      "bike_spinning": {
+        "frequencia": "2x/sem",
+        "duracao": "45 min",
+        "treino": "Giro moderado em Z2, focando em manter a postura relaxada.",
+        "cadencia": "90 rpm",
+        "observacoes": "Consolidar técnica de pedalada."
+      },
+      "corrida": {
+        "frequencia": "3x/sem",
+        "duracao": "30 min",
+        "treino": "30 min contínuos em Z2.",
+        "pace_intensidade": "Z2 (foco em cadência curta e leve: 165–170 passos/min)"
+      },
+      "concluido": false,
+      "observacoes_usuario": ""
+    }
+  ]
+}
