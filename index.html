@@ -3,53 +3,115 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Triatlo Prep — 8 Semanas</title>
+  <title>Triatlo Prep — Fichas, Fases e Relatório Semanal</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; line-height: 1.5; }
-    .card { border: 1px solid #ddd; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
-    textarea { width: 100%; min-height: 64px; margin-top: 8px; }
-    button { padding: 8px 14px; margin-right: 8px; cursor: pointer; }
+    :root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --border:#334155; }
+    body { font-family: system-ui, sans-serif; background:var(--bg); color:var(--text); max-width:960px; margin:20px auto; padding:0 14px; line-height:1.5; }
+    h1,h2,h3 { margin:0 0 10px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    button { background:var(--card); color:var(--text); border:1px solid var(--border); padding:8px 12px; border-radius:8px; cursor:pointer; }
+    button.active, button.primary { background:var(--accent); color:#0f172a; font-weight:700; border:none; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+    .ex { border-top:1px solid var(--border); padding-top:8px; margin-top:8px; }
+    .muted { color:var(--muted); font-size:.9rem; }
+    textarea, input[type="number"] { width:100%; box-sizing:border-box; background:#0f172a; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px; margin-top:6px; }
+    a { color:var(--accent); }
+    pre { white-space:pre-wrap; background:#0f172a; padding:12px; border-radius:8px; border:1px solid var(--border); font-size:.85rem; }
   </style>
 </head>
 <body>
-  <h1>Triatlo Olímpico — 8 Semanas</h1>
-  <button id="exportBtn">Baixar JSON atualizado</button>
-  <div id="app">Carregando...</div>
+  <h1>Triatlo Olímpico — Periodização Detalhada</h1>
+  <p class="muted" id="metaInfo">Carregando...</p>
+  <div class="tabs">
+    <button class="active" onclick="showTab('semanas', this)">Semanas (1–8)</button>
+    <button onclick="showTab('fichas', this)">Musculação & Mobilidade (A–D)</button>
+    <button onclick="showTab('fases', this)">Macrociclo 9 Meses</button>
+    <button onclick="showTab('relatorio', this)">Relatório Semanal p/ Chat</button>
+    <button class="primary" onclick="exportJson()">Exportar JSON</button>
+    <button onclick="resetCache()">Recarregar JSON do Repo</button>
+  </div>
+  <div id="view"></div>
   <script>
-    const KEY = "triatlo_8_semanas_v1";
-    let plano = null;
-
+    const STORAGE_KEY = "triatlo_detalhado_v2";
+    let data = null;
+    let currentTab = "semanas";
     async function init() {
-      const saved = localStorage.getItem(KEY);
+      const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        plano = JSON.parse(saved);
+        data = JSON.parse(saved);
       } else {
-        const res = await fetch("./periodizacao_triatlo_8_semanas.json");
-        plano = await res.json();
+        const res = await fetch("./periodizacao_triatlo_8_semanas_detalhado.json");
+        data = await res.json();
       }
+      document.getElementById("metaInfo").textContent =
+        `${data.meta.titulo} | Prova: ${data.meta.data_prova} | Escala: ${data.meta.escala}`;
       render();
     }
-
-    function render() {
-      const app = document.getElementById("app");
-      app.innerHTML = plano.semanas.map((s, i) => `
-        <div class="card">
-          <label><input type="checkbox" ${s.concluido ? "checked" : ""} onchange="toggle(${i})">
-          <strong>Semana ${s.semana} (${s.mes}) — ${s.fase}</strong></label>
-          <p><strong>Natação:</strong> ${s.natacao.treino} (${s.natacao.intensidade})</p>
-          <p><strong>Bike:</strong> ${s.bike_spinning.duracao} — ${s.bike_spinning.treino} [${s.bike_spinning.cadencia}]</p>
-          <p><strong>Corrida:</strong> ${s.corrida.duracao} — ${s.corrida.treino}</p>
-          <textarea placeholder="Observações da semana..." oninput="obs(${i}, this.value)">${s.observacoes_usuario || ""}</textarea>
-        </div>
-      `).join("");
+    function showTab(tab, el) {
+      currentTab = tab;
+      document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+      if (el) el.classList.add("active");
+      render();
     }
-
-    window.toggle = (i) => { plano.semanas[i].concluido = !plano.semanas[i].concluido; persist(); };
-    window.obs = (i, v) => { plano.semanas[i].observacoes_usuario = v; persist(); };
-    function persist() { localStorage.setItem(KEY, JSON.stringify(plano)); }
-
-    document.getElementById("exportBtn").onclick = () => {
-      const blob = new Blob([JSON.stringify(plano, null, 2)], { type: "application/json" });
+    function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+    function resetCache() { localStorage.removeItem(STORAGE_KEY); location.reload(); }
+    function render() {
+      const view = document.getElementById("view");
+      if (currentTab === "semanas") {
+        view.innerHTML = data.semanas.map((s, i) => `
+          <div class="card">
+            <label><input type="checkbox" ${s.concluido ? "checked" : ""} onchange="toggleSem(${i})">
+              <strong>Semana ${s.semana} (${s.mes}) — ${s.fase}</strong></label>
+            <p><strong>Natação:</strong> ${s.natacao.sessoes}x (até ${s.natacao.max_min}m, ${s.natacao.volume}) — ${s.natacao.treino} <em>[${s.natacao.intensidade}]</em></p>
+            <p><strong>Bike Spinning:</strong> ${s.bike.sessoes}x de ${s.bike.min}m — ${s.bike.treino} <em>[${s.bike.cadencia}]</em></p>
+            <p><strong>Corrida:</strong> ${s.corrida.sessoes}x de ${s.corrida.min}m — ${s.corrida.treino} <em>[${s.corrida.pace}]</em></p>
+            <div class="grid">
+              <div><label class="muted">Dor lombar (0–10)</label><input type="number" min="0" max="10" value="${s.dor_lombar_0_10 ?? ""}" oninput="setNum(${i},'dor_lombar_0_10',this.value)"></div>
+              <div><label class="muted">RPE médio (1–10)</label><input type="number" min="1" max="10" value="${s.rpe_medio ?? ""}" oninput="setNum(${i},'rpe_medio',this.value)"></div>
+            </div>
+            <textarea placeholder="Observações da semana (tornozelo, coluna, fadiga...)" oninput="setObs(${i},this.value)">${s.observacoes_usuario || ""}</textarea>
+          </div>
+        `).join("");
+      } else if (currentTab === "fichas") {
+        view.innerHTML = Object.entries(data.fichas_musculacao).map(([k, f]) => `
+          <div class="card">
+            <h3>Dia ${k} — ${f.nome}</h3>
+            <p class="muted">Intensidade: ${f.rpe} | Descanso: ${f.descanso} | Cadência: ${f.cadencia}</p>
+            ${f.exercicios.map(e => `
+              <div class="ex">
+                <strong>${e.nome}</strong> — <span class="muted">${e.grupamento}</span> (${e.series_reps})<br/>
+                <span class="muted">Pós-hérnia:</span> ${e.por_que_hernia} | <span class="muted">Triatlo:</span> ${e.por_que_triatlo}<br/>
+                <a href="${e.video_query}" target="_blank" rel="noopener">Ver execução no YouTube</a>
+              </div>
+            `).join("")}
+          </div>
+        `).join("");
+      } else if (currentTab === "fases") {
+        view.innerHTML = data.fases_9_meses.map(f => `
+          <div class="card">
+            <h3>Fase ${f.fase}: ${f.nome}</h3>
+            <p><strong>Período:</strong> ${f.semanas} | <strong>Volume:</strong> ${f.volume_sem}</p>
+            <p>${f.foco}</p>
+          </div>
+        `).join("");
+      } else if (currentTab === "relatorio") {
+        const s = data.semanas.find(x => !x.concluido) || data.semanas[data.semanas.length - 1];
+        const texto = [
+          `RELATÓRIO SEMANAL — Semana ${s.semana} (${s.mes})`,
+          `Concluída: ${s.concluido ? "Sim" : "Não"}`,
+          `Dor lombar (0-10): ${s.dor_lombar_0_10 ?? "não informado"}`,
+          `RPE médio: ${s.rpe_medio ?? "não informado"}`,
+          `Observações: ${s.observacoes_usuario || "sem observações"}`
+        ].join("\n");
+        view.innerHTML = `<div class="card"><h3>Copie e cole no chat</h3><pre>${texto}</pre></div>`;
+      }
+    }
+    window.toggleSem = i => { data.semanas[i].concluido = !data.semanas[i].concluido; persist(); };
+    window.setNum = (i, k, v) => { data.semanas[i][k] = v === "" ? null : Number(v); persist(); };
+    window.setObs = (i, v) => { data.semanas[i].observacoes_usuario = v; persist(); };
+    window.exportJson = () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "periodizacao_triatlo_8_semanas_atualizado.json";
