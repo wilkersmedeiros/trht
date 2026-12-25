@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Triatlo Prep — 8 Semanas</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; line-height: 1.5; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+    textarea { width: 100%; min-height: 64px; margin-top: 8px; }
+    button { padding: 8px 14px; margin-right: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Triatlo Olímpico — 8 Semanas</h1>
+  <button id="exportBtn">Baixar JSON atualizado</button>
+  <div id="app">Carregando...</div>
+  <script>
+    const KEY = "triatlo_8_semanas_v1";
+    let plano = null;
+
+    async function init() {
+      const saved = localStorage.getItem(KEY);
+      if (saved) {
+        plano = JSON.parse(saved);
+      } else {
+        const res = await fetch("./periodizacao_triatlo_8_semanas.json");
+        plano = await res.json();
+      }
+      render();
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      app.innerHTML = plano.semanas.map((s, i) => `
+        <div class="card">
+          <label><input type="checkbox" ${s.concluido ? "checked" : ""} onchange="toggle(${i})">
+          <strong>Semana ${s.semana} (${s.mes}) — ${s.fase}</strong></label>
+          <p><strong>Natação:</strong> ${s.natacao.treino} (${s.natacao.intensidade})</p>
+          <p><strong>Bike:</strong> ${s.bike_spinning.duracao} — ${s.bike_spinning.treino} [${s.bike_spinning.cadencia}]</p>
+          <p><strong>Corrida:</strong> ${s.corrida.duracao} — ${s.corrida.treino}</p>
+          <textarea placeholder="Observações da semana..." oninput="obs(${i}, this.value)">${s.observacoes_usuario || ""}</textarea>
+        </div>
+      `).join("");
+    }
+
+    window.toggle = (i) => { plano.semanas[i].concluido = !plano.semanas[i].concluido; persist(); };
+    window.obs = (i, v) => { plano.semanas[i].observacoes_usuario = v; persist(); };
+    function persist() { localStorage.setItem(KEY, JSON.stringify(plano)); }
+
+    document.getElementById("exportBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(plano, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "periodizacao_triatlo_8_semanas_atualizado.json";
+      a.click();
+    };
+    init();
+  </script>
+</body>
+</html>
